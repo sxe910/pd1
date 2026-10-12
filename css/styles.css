@@ -1,35 +1,76 @@
+:root{
+  --selected: #263040;
+  --textcolor: #f0ffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 .pages ul {
   list-style-type: none;
   margin: 0;
-  padding-left: 50px;
-
-  overflow: hidden;
-  position:fixed;
-  top: 0;
-  width: 100%;
+  padding-left: 0px;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap:wrap;
+  justify-content: center;
 }
 
-.pages ul li {
-    float: left;
+[aria-current="page"]{
+  font-weight:bold;
 }
 
 .pages ul li a {
   display: block;
-  color: white;
+  color: var(--textcolor);
   text-align: center;
-  padding: 14px 70px;
-  text-decoration: none;
+  padding: 14px 20px;
+  text-decoration: none;  
 }
 
 .pages ul li a:hover {
-  background-color: #111111;
+  background-color: var(--selected);
 }
 
-body{
-    padding-top: 50px;
-    background-color:#1d2a4d ;
+.pages ul li a:focus-visible {
+  background-color: var(--selected);
 }
+
+
+body{
+  display:flex;
+  flex-direction: column;
+  min-height:100vh;
+  background-color:#1d2a4d ;
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--textcolor);
+  line-height: 1,5%;
+}
+
+main{
+ flex-grow: 1;
+ margin-left: 1em;
+}
+
+footer{
+  background-color: #51222c;
+  width: 100%;
+  text-align: center;
+  color: var(--textcolor);
+  
+
+}
+
 h1{
-  color:azure;
+  color: var(--textcolor);
   text-align: center;
 }
+
+@media (min-width: 40em){
+  .pages ul li a{
+    padding: 14px 60px;
+  }
+}
+
